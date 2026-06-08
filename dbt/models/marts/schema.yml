@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: mart_category_sentiment
+    description: "Aggregated sentiment metrics per product category"
+    columns:
+      - name: category
+        tests:
+          - not_null
+          - unique
+      - name: total_reviews
+        tests:
+          - not_null
+      - name: positive_pct
+        tests:
+          - not_null
+      - name: negative_pct
+        tests:
+          - not_null
+
+  - name: mart_aspect_breakdown
+    description: "Aspect sentiment breakdown per category"
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns:
+            - category
+            - aspect
+    columns:
+      - name: category
+        tests:
+          - not_null
+      - name: aspect
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["price", "quality", "delivery", "service"]
+      - name: positive_pct
+        tests:
+          - not_null
+      - name: negative_pct
+        tests:
+          - not_null
+
+  - name: mart_rating_accuracy
+    description: "Predicted vs actual rating accuracy per category"
+    columns:
+      - name: category
+        tests:
+          - not_null
+          - unique
+      - name: avg_actual_rating
+        tests:
+          - not_null
+      - name: avg_predicted_rating
+        tests:
+          - not_null
+
+  - name: mart_authenticity_report
+    description: "Review authenticity summary per category"
+    columns:
+      - name: category
+        tests:
+          - not_null
+          - unique
+      - name: suspicious_pct
+        tests:
+          - not_null
+      - name: avg_authenticity_score
+        tests:
+          - not_null
+
+  - name: mart_daily_volume
+    description: "Daily review volume and rating trend"
+    columns:
+      - name: review_date
+        tests:
+          - not_null
+      - name: category
+        tests:
+          - not_null
+      - name: review_count
+        tests:
+          - not_null

@@ -1,0 +1,65 @@
+version: 2
+
+sources:
+  - name: public
+    database: ecommerce_reviews
+    schema: public
+    tables:
+      - name: raw_reviews
+        description: "Scraped Jumia Kenya product reviews"
+        columns:
+          - name: id
+            tests:
+              - not_null
+              - unique
+          - name: category
+            tests:
+              - not_null
+          - name: star_rating
+            tests:
+              - not_null
+              - accepted_values:
+                  values: [1, 2, 3, 4, 5]
+
+      - name: raw_sentiment
+        description: "Overall sentiment scores from cardiffnlp model"
+        columns:
+          - name: review_id
+            tests:
+              - not_null
+              - unique
+          - name: overall_label
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["Positive", "Neutral", "Negative"]
+
+      - name: raw_aspect_sentiment
+        description: "Aspect-level sentiment from zero-shot ABSA"
+        columns:
+          - name: review_id
+            tests:
+              - not_null
+          - name: aspect
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["price", "quality", "delivery", "service"]
+          - name: sentiment_label
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["positive", "neutral", "negative"]
+
+      - name: raw_authenticity
+        description: "Heuristic authenticity scores"
+        columns:
+          - name: review_id
+            tests:
+              - not_null
+              - unique
+          - name: authenticity_flag
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["genuine", "suspicious", "unverified"]

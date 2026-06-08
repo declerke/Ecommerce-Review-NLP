@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_reviews
+    description: "Staged and cleaned product reviews"
+    columns:
+      - name: review_id
+        tests:
+          - not_null
+          - unique
+      - name: category
+        tests:
+          - not_null
+      - name: star_rating
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]
+      - name: review_text
+        tests:
+          - not_null
+
+  - name: stg_sentiment
+    description: "Staged overall sentiment results"
+    columns:
+      - name: sentiment_id
+        tests:
+          - not_null
+          - unique
+      - name: review_id
+        tests:
+          - not_null
+          - unique
+      - name: overall_label
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Positive", "Neutral", "Negative"]
+
+  - name: stg_aspect_sentiment
+    description: "Staged aspect sentiment results"
+    columns:
+      - name: aspect_id
+        tests:
+          - not_null
+          - unique
+      - name: aspect
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["price", "quality", "delivery", "service"]
+      - name: sentiment_label
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["positive", "neutral", "negative"]

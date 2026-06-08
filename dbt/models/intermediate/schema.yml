@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_review_enriched
+    description: "Fully enriched review record joining all NLP outputs"
+    columns:
+      - name: review_id
+        tests:
+          - not_null
+          - unique
+      - name: category
+        tests:
+          - not_null
+      - name: star_rating
+        tests:
+          - not_null
